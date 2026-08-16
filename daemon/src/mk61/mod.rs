@@ -10,11 +10,13 @@ use crate::{
     },
 };
 
+pub mod event;
 pub mod keys;
+pub mod renderer;
 pub mod spec;
 
 pub struct Mk61Device {
-    hid_device: HidDevice,
+    pub hid_device: HidDevice,
 }
 
 impl Device for Mk61Device {
@@ -75,7 +77,7 @@ impl Device for Mk61Device {
     }
 
     fn get_lights(&self) -> Vec<Light> {
-        keys::MK61_KEY_POS_XY.map(|(x, y)| Light { x, y }).to_vec()
+        keys::led_lights()
     }
 
     fn get_bounds(&self) -> (f32, f32) {
